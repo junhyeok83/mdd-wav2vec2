@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="Apple SD Gothic Neo, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+  </marker>
+</defs>
+<rect x="20" y="150" width="120" height="80" fill="#fff3cd" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="80" y="180" text-anchor="middle" font-size="13" font-weight="bold">학습자 음성</text>
+<text x="80" y="200" text-anchor="middle" font-size="11">WAV (16kHz)</text>
+<text x="80" y="216" text-anchor="middle" font-size="11">"I like rice"</text>
+
+<line x1="140" y1="190" x2="180" y2="190" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+
+<rect x="185" y="80" width="500" height="240" fill="#dae8fc" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="435" y="110" text-anchor="middle" font-size="14" font-weight="bold">wav2vec 2.0 (95M params)</text>
+
+<rect x="210" y="135" width="120" height="60" fill="#fff" stroke="#666" stroke-width="1" rx="4"/>
+<text x="270" y="158" text-anchor="middle" font-size="12" font-weight="bold">CNN Encoder</text>
+<text x="270" y="175" text-anchor="middle" font-size="10">(7 conv layers)</text>
+<text x="270" y="188" text-anchor="middle" font-size="10" fill="#777">FROZEN</text>
+
+<line x1="330" y1="165" x2="365" y2="165" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<rect x="370" y="135" width="140" height="60" fill="#fff" stroke="#666" stroke-width="1" rx="4"/>
+<text x="440" y="155" text-anchor="middle" font-size="12" font-weight="bold">Transformer</text>
+<text x="440" y="170" text-anchor="middle" font-size="10">bottom 6 layers</text>
+<text x="440" y="185" text-anchor="middle" font-size="10" fill="#777">FROZEN</text>
+
+<line x1="510" y1="165" x2="545" y2="165" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<rect x="550" y="135" width="120" height="60" fill="#d5e8d4" stroke="#333" stroke-width="1.5" rx="4"/>
+<text x="610" y="155" text-anchor="middle" font-size="12" font-weight="bold">Transformer</text>
+<text x="610" y="170" text-anchor="middle" font-size="10">top 6 layers</text>
+<text x="610" y="185" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f7f1f">학습 ✓</text>
+
+<rect x="380" y="220" width="120" height="55" fill="#d5e8d4" stroke="#333" stroke-width="1.5" rx="4"/>
+<text x="440" y="240" text-anchor="middle" font-size="12" font-weight="bold">CTC Head</text>
+<text x="440" y="256" text-anchor="middle" font-size="10">82 phone classes</text>
+<text x="440" y="269" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f7f1f">학습 ✓</text>
+
+<line x1="610" y1="195" x2="500" y2="220" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<line x1="685" y1="200" x2="725" y2="200" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+
+<rect x="730" y="160" width="130" height="80" fill="#ffe6cc" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="795" y="190" text-anchor="middle" font-size="13" font-weight="bold">음소 시퀀스</text>
+<text x="795" y="210" text-anchor="middle" font-size="11">[AY1, L, AY1, K,</text>
+<text x="795" y="225" text-anchor="middle" font-size="11">R, AY1, S]</text>
+
+<text x="440" y="350" text-anchor="middle" font-size="12" fill="#555">학습 파라미터 ≈ 50% (Top 6 Transformer + CTC head만 학습 → "Model B" 전략)</text>
+<text x="440" y="370" text-anchor="middle" font-size="11" fill="#777">사전학습: LibriSpeech 960시간 (자기지도학습)</text>
+</svg>

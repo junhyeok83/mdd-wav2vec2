@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="Apple SD Gothic Neo, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+  </marker>
+</defs>
+<text x="450" y="30" text-anchor="middle" font-size="16" font-weight="bold">MPL (Momentum Pseudo-Labeling) 학습 파이프라인</text>
+<text x="450" y="50" text-anchor="middle" font-size="11" fill="#777">Yang et al. Interspeech 2022 기반</text>
+
+<rect x="30" y="80" width="200" height="80" fill="#fff3cd" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="130" y="105" text-anchor="middle" font-size="13" font-weight="bold">Labeled (정답 라벨 O)</text>
+<text x="130" y="125" text-anchor="middle" font-size="11">L2-ARCTIC 한국인 4명: 600</text>
+<text x="130" y="142" text-anchor="middle" font-size="11">+ AIHub 라벨링: 2,000</text>
+<text x="130" y="155" text-anchor="middle" font-size="11" font-weight="bold">총 2,600 utterance</text>
+
+<rect x="30" y="190" width="200" height="80" fill="#f8cecc" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="130" y="215" text-anchor="middle" font-size="13" font-weight="bold">Unlabeled (라벨 X)</text>
+<text x="130" y="235" text-anchor="middle" font-size="11">AIHub 한국인 영어</text>
+<text x="130" y="250" text-anchor="middle" font-size="11">학습자 발화 wav</text>
+<text x="130" y="265" text-anchor="middle" font-size="11" font-weight="bold">91,594 wav</text>
+
+<rect x="280" y="190" width="170" height="80" fill="#dae8fc" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="365" y="216" text-anchor="middle" font-size="13" font-weight="bold">① Teacher 모델</text>
+<text x="365" y="235" text-anchor="middle" font-size="11">(Model B 기반)</text>
+<text x="365" y="252" text-anchor="middle" font-size="11">→ pseudo-label 생성</text>
+<text x="365" y="266" text-anchor="middle" font-size="11">+ confidence 필터링</text>
+
+<line x1="230" y1="230" x2="275" y2="230" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+
+<rect x="280" y="295" width="170" height="55" fill="#e1d5e7" stroke="#333" stroke-width="1.5" rx="6"/>
+<text x="365" y="318" text-anchor="middle" font-size="12" font-weight="bold">② 신뢰도 통과한</text>
+<text x="365" y="335" text-anchor="middle" font-size="12" font-weight="bold">pseudo-labeled 데이터</text>
+
+<line x1="365" y1="270" x2="365" y2="290" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+
+<rect x="500" y="155" width="190" height="120" fill="#d5e8d4" stroke="#333" stroke-width="2" rx="6"/>
+<text x="595" y="180" text-anchor="middle" font-size="14" font-weight="bold">③ Student 학습</text>
+<text x="595" y="205" text-anchor="middle" font-size="11">Labeled (×5 repeat)</text>
+<text x="595" y="221" text-anchor="middle" font-size="11">+ Pseudo-labeled</text>
+<text x="595" y="244" text-anchor="middle" font-size="11">→ wav2vec2 fine-tune</text>
+<text x="595" y="262" text-anchor="middle" font-size="10" fill="#555">(top 6 transformer + CTC)</text>
+
+<line x1="230" y1="120" x2="495" y2="180" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="350" y="135" font-size="10" fill="#555">labeled</text>
+
+<line x1="450" y1="320" x2="540" y2="280" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="490" y="316" font-size="10" fill="#555">pseudo</text>
+
+<rect x="730" y="155" width="150" height="120" fill="#ffe6cc" stroke="#333" stroke-width="2" rx="6"/>
+<text x="805" y="185" text-anchor="middle" font-size="14" font-weight="bold">최종 모델</text>
+<text x="805" y="210" text-anchor="middle" font-size="12" font-weight="bold">MPL Round 1</text>
+<text x="805" y="232" text-anchor="middle" font-size="11" fill="#1f7f1f" font-weight="bold">PER 17%</text>
+<text x="805" y="250" text-anchor="middle" font-size="11" fill="#1f7f1f" font-weight="bold">F1 68%</text>
+<text x="805" y="266" text-anchor="middle" font-size="10" fill="#555">(unseen AIHub)</text>
+
+<line x1="690" y1="215" x2="725" y2="215" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+
+<path d="M 730 250 Q 600 410 365 250" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<text x="540" y="400" text-anchor="middle" font-size="11" fill="#666" font-style="italic">④ EMA(0.999)로 Teacher 점진 업데이트</text>
+
+<text x="450" y="445" text-anchor="middle" font-size="11" fill="#555">핵심: 라벨 적은 환경에서 unlabeled 91K 음향 분포까지 학습 → 일반화 성능 확보</text>
+</svg>

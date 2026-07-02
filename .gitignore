@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+
+# Data & artifacts (not shipped with repo)
+data/
+wav_16k/
+Training/
+new_wav/
+processed/*.csv
+checkpoints/
+*.wav
+*.safetensors
+*.pt
+*.ckpt
+
+# Local outputs
+outputs/
+logs/
+*.zip

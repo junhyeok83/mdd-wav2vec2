@@ -1,0 +1,12 @@
+torch>=2.1
+torchaudio>=2.1
+transformers>=4.36
+soundfile
+numpy
+pandas
+scikit-learn
+modal>=0.64
+fastapi[standard]
+eng-to-ipa
+matplotlib
+tqdm
